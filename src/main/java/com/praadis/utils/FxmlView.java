@@ -15,6 +15,19 @@ public enum FxmlView {
             return "/fxml/User.fxml";
         }
     }, 
+    
+    HOME {
+        @Override
+        public String getTitle() {
+            return getStringFromResourceBundle("home.title");
+        }
+
+        @Override
+        public String getFxmlFile() {
+            return "/fxml/Home.fxml";
+        }
+    }, 
+    
     LOGIN {
         @Override
 		public String getTitle() {
