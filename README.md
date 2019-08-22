@@ -9,3 +9,16 @@ The application frontend created using JavaFX and backend services are implement
 4. Update project as maven if dependencies are not resolved.
 5. Create a schema javafx in your mysql database or open configuration file application.properties from resources directory and change schema name to your schema name and also change username and password.
 6. If all goes well just run Main.java
+
+
+  Image image = new Image("images/img.jpg", 200, 100, false, true);
+            ImageView imageView = new ImageView(image);
+            VBox originalViewBox = new VBox();
+            imageView.setPreserveRatio(true);
+            imageView.setSmooth(true);
+            imageView.setCache(true);
+            originalViewBox.getChildren().addAll(imageView, new Text("Shameem"));
+            imgHbox.getChildren().addAll(originalViewBox);
+            ScrollPane pane = new ScrollPane();
+            pane.setContent(imgHbox);
+            centerAnchor.getChildren().add(pane);
