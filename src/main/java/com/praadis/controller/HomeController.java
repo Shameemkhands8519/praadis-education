@@ -55,10 +55,10 @@ public class HomeController implements Initializable {
 
 	@FXML
 	private Button btnLogin;
-
+	
 	@FXML
 	AnchorPane mainAncharPane;
-
+	
 	@Autowired
 	SubjectService subjectService;
 
@@ -166,31 +166,35 @@ public class HomeController implements Initializable {
 		 * Text(""+ sub.getSubject_name())); } mainGrid.add(imageVBox, col, row);
 		 * count++; } }
 		 */
-
+		
+		/*
+		 * int rows = chapterList2.size(); GridPane grid = new GridPane(); for (int i =
+		 * 0; i < rows; i++) { Chapter chapter = chapterList2.get(i); Label label = new
+		 * Label(chapter.getChapterName()); label.setFont(new Font(30)); topicList =
+		 * topicRepository.findTopicByChapterId(chapter.getChapterId()); int col =
+		 * topicList.size(); int count = 0; for (Topic topic : topicList) { count++;
+		 * for(int j =count;count < col;j++) { VBox imageVBox = new VBox(); Image image
+		 * = new Image(chapter.getChapterImg(), 100, 100, false, true); ImageView
+		 * imageView = new ImageView(image); imageView.setSmooth(true);
+		 * imageView.setCache(true); imageView.setPreserveRatio(true);
+		 * imageView.setId(String.valueOf(chapter.getChapterId()));
+		 * imageVBox.getChildren().addAll(imageView, new Text(topic.getTopicName()));
+		 * grid.add(imageVBox, 0, i); break; } } mainAncharPane.getChildren().add(grid);
+		 * }
+		 */
 	}
 
 	private void createGridPane(List<Chapter> chapterList2) {
-		mainAncharPane.getChildren().clear();
 		int rows = chapterList2.size();
 		GridPane grid = new GridPane();
-		for (int i = 0; i < rows; i++) {
-			Chapter chapter = chapterList2.get(i);
+		int col = 0;
+		for (int row = 0; row < rows; row++) {
+			Chapter chapter = chapterList2.get(row);
 			Label label = new Label(chapter.getChapterName());
 			label.setFont(new Font(30));
-			topicList = topicRepository.findTopicByChapterId(chapter.getChapterId());
-			/*
-			 * int col = topicList.size(); int count = 0; for (Topic topic : topicList) {
-			 * count++; for(int j =count;count < col;) { VBox imageVBox = new VBox(); Image
-			 * image = new Image(chapter.getChapterImg(), 100, 100, false, true); ImageView
-			 * imageView = new ImageView(image); imageView.setSmooth(true);
-			 * imageView.setCache(true); imageView.setPreserveRatio(true);
-			 * imageView.setId(String.valueOf(chapter.getChapterId()));
-			 * imageVBox.getChildren().addAll(imageView, new Text(topic.getTopicName()));
-			 * grid.add(imageVBox, j, i); break; } }
-			 */
-			grid.add(label, 0, i);
-			mainAncharPane.getChildren().add(grid);
+			grid.add(label,col, row); // (child, columnIndex, rowIndex)
 		}
+		mainAncharPane.getChildren().add(grid);
 	}
 
 }
