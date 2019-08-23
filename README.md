@@ -22,3 +22,6 @@ The application frontend created using JavaFX and backend services are implement
             ScrollPane pane = new ScrollPane();
             pane.setContent(imgHbox);
             centerAnchor.getChildren().add(pane);
+            
+            
+            GridPane.setValignment(node, VPos.CENTER); 
