@@ -21,8 +21,9 @@ public class Topic {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	@Column(name = "chapter_id", updatable = false, nullable = false)
+	@Column(name = "topic_id", updatable = false, nullable = false)
 	private Integer topicId;
+	
 	private Integer chapterId;	
 	private String topicName;	
 	private String topicImg;
