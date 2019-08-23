@@ -1,9 +1,9 @@
 Manifest-Version: 1.0
 Implementation-Title: PraadisEducation
 Implementation-Version: 1.0
-Built-By: shameem
+Built-By: new
 Implementation-Vendor-Id: com.praadis
-Build-Jdk: 1.8.0_181
+Build-Jdk: 1.8.0_131
 Implementation-URL: http://projects.spring.io/spring-boot/PraadisEduca
  tion/
 Created-By: Maven Integration for Eclipse

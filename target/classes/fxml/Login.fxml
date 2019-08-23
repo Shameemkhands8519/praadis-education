@@ -1,34 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@../styles/Styles.css" xmlns="http://javafx.com/javafx/8.0.72" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.praadis.controller.LoginController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="597.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.praadis.controller.LoginController">
    <children>
-      <Rectangle fill="DODGERBLUE" height="250.0" stroke="#ffffff8b" strokeType="INSIDE" width="400.0" />
-      <Label fx:id="lblLogin" layoutX="97.0" layoutY="46.0" text="Login" textFill="WHITE">
+      <Label accessibleRole="PARENT" alignment="TOP_CENTER" prefHeight="17.0" prefWidth="528.0" style="-fx-background-color: #33B8FF;" text="PRAADIS EDUCATION LOGIN" textFill="WHITE" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <Button fx:id="btnLogin" accessibleRole="PARENT" layoutX="56.0" layoutY="336.0" mnemonicParsing="false" onAction="#login" prefHeight="31.0" prefWidth="460.0" style="-fx-background-color: #54C3FF;" text="Login" AnchorPane.bottomAnchor="94.0" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Button>
+      <Label accessibleRole="PARENT" alignment="TOP_LEFT" layoutX="56.0" layoutY="148.0" prefHeight="31.0" prefWidth="460.0" text="Mobile" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0" AnchorPane.topAnchor="148.0">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField fx:id="username" layoutX="98.0" layoutY="92.0" prefHeight="36.0" prefWidth="204.0" promptText="Username" />
-      <PasswordField fx:id="password" layoutX="98.0" layoutY="141.0" onAction="#login" prefHeight="36.0" prefWidth="204.0" promptText="Password" />
-      <Button fx:id="btnLogin" layoutX="215.0" layoutY="193.0" mnemonicParsing="false" onAction="#login" prefHeight="30.0" prefWidth="86.0" styleClass="btnGreen" text="Sign In" textFill="WHITE">
+      <TextField fx:id="username" accessibleRole="PARENT" layoutX="91.0" layoutY="182.0" prefHeight="37.0" prefWidth="422.0" promptText="   +91 8519050568" AnchorPane.leftAnchor="91.0" AnchorPane.rightAnchor="84.0" AnchorPane.topAnchor="182.0" />
+      <Label accessibleRole="PARENT" alignment="TOP_LEFT" layoutX="56.0" layoutY="243.0" prefHeight="38.0" prefWidth="442.0" text="Password" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <Button accessibleRole="PARENT" layoutX="56.0" layoutY="385.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="460.0" style="-fx-background-color: #54C3FF;" text="Sign Up" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0">
          <font>
             <Font size="15.0" />
          </font>
-         <effect>
-            <DropShadow blurType="ONE_PASS_BOX" />
-         </effect></Button>
+      </Button>
+      <ImageView accessibleRole="PARENT" fitHeight="122.0" fitWidth="192.0" layoutX="214.0" layoutY="41.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="214.0" AnchorPane.rightAnchor="173.0" AnchorPane.topAnchor="41.0">
+         <image>
+            <Image url="@../images/logo.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="38.0" fitWidth="35.0" layoutX="81.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fitHeight="38.0" fitWidth="27.0" layoutX="82.0" layoutY="277.0" pickOnBounds="true" preserveRatio="true" />
+      <PasswordField fx:id="password" accessibleRole="PARENT" layoutX="88.0" layoutY="277.0" prefHeight="38.0" prefWidth="428.0" promptText="Password" AnchorPane.leftAnchor="88.0" AnchorPane.rightAnchor="81.0" />
+      <TextField layoutX="55.0" layoutY="277.0" prefHeight="38.0" prefWidth="35.0" />
+      <TextField layoutX="56.0" layoutY="182.0" prefHeight="37.0" prefWidth="35.0" />
+      <ImageView fitHeight="31.0" fitWidth="23.0" layoutX="62.0" layoutY="185.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/user.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="31.0" fitWidth="27.0" layoutX="61.0" layoutY="281.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/pass.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="lblLogin" layoutX="55.0" layoutY="426.0" prefHeight="23.0" prefWidth="460.0" />
    </children>
-   <opaqueInsets>
-      <Insets />
-   </opaqueInsets>
 </AnchorPane>

@@ -1,0 +1,17 @@
+/*
+		 * for (Subject subject : subject) { HBox hbox = new HBox(5); Image image = new
+		 * Image(subject.getSubject_img(), 100, 100, false, true); ImageView imageView =
+		 * new ImageView(image); VBox originalViewBox = new VBox();
+		 * imageView.setSmooth(true); imageView.setCache(true);
+		 * imageView.setPreserveRatio(true);
+		 * originalViewBox.getChildren().addAll(imageView, new Text("  " +
+		 * subject.getSubject_name())); hbox.getChildren().add(originalViewBox); }
+		 */
+
+		/*
+		 * homeHbox.getChildren().clear(); ScrollPane pane = new ScrollPane();
+		 * pane.setContent(homeHbox); pane.setFitToHeight(true);
+		 * pane.setFitToWidth(true); homeHbox.setSpacing(10);
+		 * homeHbox.setAlignment(Pos.CENTER); homeHbox.getChildren().addAll(hbox); //
+		 * homeHbox.setHgrow(originalViewBox, Priority.ALWAYS);
+		 */
