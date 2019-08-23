@@ -11,7 +11,7 @@ The application frontend created using JavaFX and backend services are implement
 6. If all goes well just run Main.java
 
 
-  Image image = new Image("images/img.jpg", 200, 100, false, true);
+            Image image = new Image("images/img.jpg", 200, 100, false, true);
             ImageView imageView = new ImageView(image);
             VBox originalViewBox = new VBox();
             imageView.setPreserveRatio(true);
