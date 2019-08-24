@@ -192,7 +192,7 @@ public class UserController extends Utils implements Initializable{
     @FXML
     private void deleteUsers(ActionEvent event){
     	List<User> users = userTable.getSelectionModel().getSelectedItems();
-    	alertBox("Are you sure you want to delete selected?");
+    	Utils.alertBox("Are you sure you want to delete selected?");
 		if(result.get() == ButtonType.OK) 
 		userService.deleteInBatch(users);
     	loadUserDetails();
@@ -402,12 +402,6 @@ public class UserController extends Utils implements Initializable{
         alert.showAndWait();
 	}
 	
-	public static void alertBox(String message) {
-        Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setTitle("Information Dialog");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        result = alert.showAndWait();
-    }
+	
 	
 }

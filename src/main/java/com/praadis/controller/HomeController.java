@@ -19,6 +19,7 @@ import com.praadis.repository.TopicRepository;
 import com.praadis.service.ChapterService;
 import com.praadis.service.SubjectService;
 import com.praadis.utils.FxmlView;
+import com.praadis.utils.Utils;
 
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
@@ -30,6 +31,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.PickResult;
@@ -38,6 +40,8 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -55,10 +59,10 @@ public class HomeController implements Initializable {
 
 	@FXML
 	private Button btnLogin;
-	
+
 	@FXML
 	AnchorPane mainAncharPane;
-	
+
 	@Autowired
 	SubjectService subjectService;
 
@@ -85,9 +89,8 @@ public class HomeController implements Initializable {
 
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
-		mainGrid.getChildren().clear();
-		subject = subjectService.findAll();
-		showMainSubject(subject);
+		clear();
+		showMainSubject();
 	}
 
 	@FXML
@@ -95,23 +98,25 @@ public class HomeController implements Initializable {
 		System.out.println("Call");
 	}
 
-	public void showMainSubject(List<Subject> subject2) {
+	public void showMainSubject() {
+		mainGrid.setVisible(true);
+		subject = subjectService.findAll();
 		final Background focusBackground = new Background(
 				new BackgroundFill(Color.BLUE, CornerRadii.EMPTY, Insets.EMPTY));
 		final Background unfocusBackground = new Background(
 				new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY));
 		int nor = 0;
-		if (subject2.size() % 6 == 0) {
-			nor = subject2.size() / 6;
+		if (subject.size() % 6 == 0) {
+			nor = subject.size() / 6;
 		} else {
-			nor = (subject2.size() / 6) + 1;
+			nor = (subject.size() / 6) + 1;
 		}
 		try {
 			int pos = 0;
 			for (int row = 0; row < nor; row++) {
 				for (int col = 0; col < 6; col++) {
-					if (pos < subject2.size()) {
-						Subject sub = subject2.get(pos);
+					if (pos < subject.size()) {
+						Subject sub = subject.get(pos);
 						VBox originalViewBox = new VBox();
 						try {
 							Image image = new Image(sub.getSubject_img(), 100, 100, false, true);
@@ -152,49 +157,73 @@ public class HomeController implements Initializable {
 		mainGrid.setVisible(false);
 		chapterList = chapterService.findChapetersBySubjectId(chapterId);
 		createGridPane(chapterList);
-		/*
-		 * int count = 0; for (int row = 0; row < chapterList.size(); row++) { for (int
-		 * col = 0; col < chapterList.size(); col++) { Chapter chapter =
-		 * chapterList.get(count); topicList =
-		 * topicRepository.findTopicByChapterId(chapter.getChapterId()); for(Topic topic
-		 * :topicList) { VBox imageVBox = new VBox(); Image image = new
-		 * Image(chapter.getChapterImg(), 100, 100, false, true); ImageView imageView =
-		 * new ImageView(image); imageView.setSmooth(true); imageView.setCache(true);
-		 * imageView.setPreserveRatio(true);
-		 * imageView.setId(String.valueOf(chapter.getChapterId()));
-		 * imageVBox.getChildren().addAll(chapter.getChapterName(),imageView, new
-		 * Text(""+ sub.getSubject_name())); } mainGrid.add(imageVBox, col, row);
-		 * count++; } }
-		 */
-		
-		/*
-		 * int rows = chapterList2.size(); GridPane grid = new GridPane(); for (int i =
-		 * 0; i < rows; i++) { Chapter chapter = chapterList2.get(i); Label label = new
-		 * Label(chapter.getChapterName()); label.setFont(new Font(30)); topicList =
-		 * topicRepository.findTopicByChapterId(chapter.getChapterId()); int col =
-		 * topicList.size(); int count = 0; for (Topic topic : topicList) { count++;
-		 * for(int j =count;count < col;j++) { VBox imageVBox = new VBox(); Image image
-		 * = new Image(chapter.getChapterImg(), 100, 100, false, true); ImageView
-		 * imageView = new ImageView(image); imageView.setSmooth(true);
-		 * imageView.setCache(true); imageView.setPreserveRatio(true);
-		 * imageView.setId(String.valueOf(chapter.getChapterId()));
-		 * imageVBox.getChildren().addAll(imageView, new Text(topic.getTopicName()));
-		 * grid.add(imageVBox, 0, i); break; } } mainAncharPane.getChildren().add(grid);
-		 * }
-		 */
 	}
 
 	private void createGridPane(List<Chapter> chapterList2) {
-		int rows = chapterList2.size();
-		GridPane grid = new GridPane();
-		int col = 0;
-		for (int row = 0; row < rows; row++) {
-			Chapter chapter = chapterList2.get(row);
-			Label label = new Label(chapter.getChapterName());
-			label.setFont(new Font(30));
-			grid.add(label,col, row); // (child, columnIndex, rowIndex)
+		if (chapterList2.size() != 0) {
+			int rows = chapterList2.size();
+			GridPane grid = new GridPane();
+			int colCount = 0;
+			int rowCount = 0;
+			int index = 0;
+			for (int row = 0; row < rows; row++) {
+				colCount = 0;
+				Chapter chapter = chapterList2.get(row);
+				Label label = new Label(chapter.getChapterName());
+				label.setFont(new Font(30));
+				grid.add(label, 0, rowCount);
+				rowCount++;
+				VBox imageVBox = new VBox();
+				Image image = new Image("images/subject/Biology.png", 70, 70, false, true);
+				ImageView imageView = new ImageView(image);
+				imageView.setSmooth(true);
+				imageView.setCache(true);
+				imageView.setPreserveRatio(true);
+				imageView.setId(String.valueOf(chapter.getChapterId()));
+				imageVBox.getChildren().addAll(imageView, new Text("shameem"));
+				grid.add(imageVBox, 0, rowCount);
+				colCount++;
+				topicList = topicRepository.findTopicByChapterId(chapter.getChapterId());
+				for (int j = colCount; j <= 2; j++) {
+					// Topic topic = topicList.get(index);
+					VBox colImageBox = new VBox();
+					Image img = new Image("images/subject/Biology.png", 70, 70, false, true);
+					ImageView imgView = new ImageView(img);
+					imageView.setSmooth(true);
+					imageView.setCache(true);
+					imageView.setPreserveRatio(true);
+					// imageView.setId(String.valueOf(topic.getTopicId()));
+					colImageBox.getChildren().addAll(imgView, new Text("shameem"));
+					GridPane.setVgrow(colImageBox, Priority.ALWAYS);
+					grid.add(imgView, colCount, rowCount);
+					colCount++;
+					index++;
+				}
+				rowCount++;
+				HBox hbox = new HBox();
+				Image img = new Image("images/subject/Biology.png", 30, 30, false, true);
+				ImageView Icon = new ImageView(img);
+				Button videos = new Button("Watch Videos");
+				Button practice = new Button("Practice");
+				Button assessment = new Button("Assessment");
+				hbox.setSpacing(4);
+				hbox.getChildren().addAll(Icon, videos, practice, assessment);
+				GridPane.setHgrow(hbox, Priority.ALWAYS);
+				grid.add(hbox, 0, rowCount);
+			}
+			ScrollPane sp = new ScrollPane();
+			sp.setContent(mainAncharPane);
+			mainAncharPane.getChildren().add(grid);
+		} else {
+			Utils.alertBox("No Chapter Found!");
+			showMainSubject();
 		}
-		mainAncharPane.getChildren().add(grid);
 	}
 
+	private void clear() {
+		topicList.clear();
+		subject.clear();
+		chapterList.clear();
+		mainGrid.getChildren().clear();
+	}
 }
