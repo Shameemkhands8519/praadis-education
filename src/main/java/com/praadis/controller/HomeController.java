@@ -170,8 +170,9 @@ public class HomeController implements Initializable {
 				colCount = 0;
 				Chapter chapter = chapterList2.get(row);
 				Label label = new Label(chapter.getChapterName());
-				label.setFont(new Font(30));
+				label.setFont(new Font(20));
 				grid.add(label, 0, rowCount);
+				grid.setMargin(label, new Insets(40, 0, 0, 0));
 				rowCount++;
 				VBox imageVBox = new VBox();
 				Image image = new Image("images/subject/Biology.png", 70, 70, false, true);
@@ -189,31 +190,35 @@ public class HomeController implements Initializable {
 					VBox colImageBox = new VBox();
 					Image img = new Image("images/subject/Biology.png", 70, 70, false, true);
 					ImageView imgView = new ImageView(img);
-					imageView.setSmooth(true);
-					imageView.setCache(true);
-					imageView.setPreserveRatio(true);
+					imgView.setSmooth(true);
+					imgView.setCache(true);
+					imgView.setPreserveRatio(true);
 					// imageView.setId(String.valueOf(topic.getTopicId()));
 					colImageBox.getChildren().addAll(imgView, new Text("shameem"));
-					GridPane.setVgrow(colImageBox, Priority.ALWAYS);
-					grid.add(imgView, colCount, rowCount);
+					grid.add(colImageBox, colCount, rowCount);
 					colCount++;
 					index++;
 				}
 				rowCount++;
-				HBox hbox = new HBox();
+				HBox hbox = new HBox(20);
 				Image img = new Image("images/subject/Biology.png", 30, 30, false, true);
 				ImageView Icon = new ImageView(img);
+				ImageView Icon2 = new ImageView(img);
+				ImageView Icon3 = new ImageView(img);
 				Button videos = new Button("Watch Videos");
 				Button practice = new Button("Practice");
 				Button assessment = new Button("Assessment");
-				hbox.setSpacing(4);
-				hbox.getChildren().addAll(Icon, videos, practice, assessment);
-				GridPane.setHgrow(hbox, Priority.ALWAYS);
+				videos.setGraphic(Icon2);
+				assessment.setGraphic(Icon3);
+				practice.setGraphic(Icon);
+				hbox.setSpacing(6);
+				hbox.getChildren().addAll(videos, practice, assessment);
 				grid.add(hbox, 0, rowCount);
 			}
+			grid.setPrefSize(mainAncharPane.getPrefWidth(), mainAncharPane.getPrefHeight());
 			ScrollPane sp = new ScrollPane();
-			sp.setContent(mainAncharPane);
-			mainAncharPane.getChildren().add(grid);
+			sp.setContent(grid);
+			mainAncharPane.getChildren().add(sp);
 		} else {
 			Utils.alertBox("No Chapter Found!");
 			showMainSubject();
