@@ -8,19 +8,18 @@ import org.springframework.stereotype.Service;
 import com.praadis.bean.User;
 import com.praadis.repository.UserRepository;
 import com.praadis.service.UserService;
-
-
+import com.praadis.utils.Utils;
 
 /**
  * @author shameem
  *
  */
 @Service
-public class UserServiceImpl implements UserService {
-	
+public class UserServiceImpl extends Utils implements UserService {
+
 	@Autowired
 	private UserRepository userRepository;
-	
+
 	@Override
 	public User save(User entity) {
 		return userRepository.save(entity);
@@ -37,12 +36,12 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public void delete(Long id) {
+	public void delete(Integer id) {
 		userRepository.delete(id);
 	}
 
 	@Override
-	public User find(Long id) {
+	public User find(Integer id) {
 		return userRepository.findOne(id);
 	}
 
@@ -52,24 +51,33 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public boolean authenticate(String username, String password){
-		User user = this.findByEmail(username);
-		if(user == null){
+	public boolean authenticate(String userId, String password) {
+		User u = this.findByUserName(userId);
+		if (u == null) {
 			return false;
-		}else{
-			if(password.equals(user.getPassword())) return true;
-			else return false;
+		} else {
+			if (password.equals(u.getPassword())) {
+				user = null;
+				user = u;
+				return true;
+			} else {
+				return false;
+			}
 		}
 	}
 
+	private User findByUserName(String userId) {
+		return userRepository.findByUserName(userId);
+	}
+
 	@Override
-	public User findByEmail(String email) {
-		return userRepository.findByEmail(email);
+	public User findByUserId(String userId) {
+		return userRepository.findByUserId(userId);
 	}
 
 	@Override
 	public void deleteInBatch(List<User> users) {
 		userRepository.deleteInBatch(users);
 	}
-	
+
 }

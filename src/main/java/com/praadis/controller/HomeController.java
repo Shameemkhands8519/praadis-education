@@ -19,10 +19,12 @@ import com.praadis.repository.TopicRepository;
 import com.praadis.service.ChapterService;
 import com.praadis.service.SubjectService;
 import com.praadis.utils.FxmlView;
+import com.praadis.utils.Utils;
 
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -30,18 +32,22 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.input.PickResult;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 
 /**
  * @author new
@@ -55,10 +61,16 @@ public class HomeController implements Initializable {
 
 	@FXML
 	private Button btnLogin;
-	
+
+	@FXML
+	Button logout;
+
+	@FXML
+	AnchorPane parentAnchorPane;
+
 	@FXML
 	AnchorPane mainAncharPane;
-	
+
 	@Autowired
 	SubjectService subjectService;
 
@@ -69,7 +81,16 @@ public class HomeController implements Initializable {
 	TopicRepository topicRepository;
 
 	@FXML
+	AnchorPane topAncharPane;
+
+	@FXML
 	GridPane mainGrid;
+
+	@FXML
+	ImageView BackButton;
+
+	@FXML
+	Label userName;
 
 	@Lazy
 	@Autowired
@@ -77,17 +98,29 @@ public class HomeController implements Initializable {
 
 	private List<Subject> subject = FXCollections.observableArrayList();
 	private List<Chapter> chapterList = FXCollections.observableArrayList();
-	private List<Topic> topicList = FXCollections.observableArrayList();
 
-	public void logout(ActionEvent event) {
+	public static GridPane grid = new GridPane();
+	public static ScrollPane sp = new ScrollPane();
+
+	@FXML
+	public void logout() {
 		stageManager.switchScene(FxmlView.LOGIN);
 	}
 
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
-		mainGrid.getChildren().clear();
-		subject = subjectService.findAll();
-		showMainSubject(subject);
+		userName.setText("Welcome to shameem! class8 CBSC");
+		userName.setFont(new Font(15));
+		clear();
+		showMainSubject();
+		BackButton.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+			@Override
+			public void handle(MouseEvent event) {
+				System.out.println("Mouse pressed ");
+				showMainSubject();
+				event.consume();
+			}
+		});
 	}
 
 	@FXML
@@ -95,23 +128,25 @@ public class HomeController implements Initializable {
 		System.out.println("Call");
 	}
 
-	public void showMainSubject(List<Subject> subject2) {
+	public void showMainSubject() {
+		mainGrid.setVisible(true);
+		subject = subjectService.findAll();
 		final Background focusBackground = new Background(
 				new BackgroundFill(Color.BLUE, CornerRadii.EMPTY, Insets.EMPTY));
 		final Background unfocusBackground = new Background(
 				new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY));
 		int nor = 0;
-		if (subject2.size() % 6 == 0) {
-			nor = subject2.size() / 6;
+		if (subject.size() % 6 == 0) {
+			nor = subject.size() / 6;
 		} else {
-			nor = (subject2.size() / 6) + 1;
+			nor = (subject.size() / 6) + 1;
 		}
 		try {
 			int pos = 0;
 			for (int row = 0; row < nor; row++) {
 				for (int col = 0; col < 6; col++) {
-					if (pos < subject2.size()) {
-						Subject sub = subject2.get(pos);
+					if (pos < subject.size()) {
+						Subject sub = subject.get(pos);
 						VBox originalViewBox = new VBox();
 						try {
 							Image image = new Image(sub.getSubject_img(), 100, 100, false, true);
@@ -125,6 +160,7 @@ public class HomeController implements Initializable {
 								PickResult result = value.getPickResult();
 								Node node = result.getIntersectedNode();
 								showChapter(Integer.valueOf(node.getId()));
+
 							});
 						} catch (Exception e) {
 							e.printStackTrace();
@@ -136,6 +172,8 @@ public class HomeController implements Initializable {
 								.then(focusBackground).otherwise(unfocusBackground));
 						mainGrid.setAlignment(Pos.CENTER);
 						mainGrid.add(originalViewBox, col, row);
+						mainAncharPane.getChildren().clear();
+						mainAncharPane.getChildren().add(mainGrid);
 						pos++;
 					} else {
 						break;
@@ -152,49 +190,153 @@ public class HomeController implements Initializable {
 		mainGrid.setVisible(false);
 		chapterList = chapterService.findChapetersBySubjectId(chapterId);
 		createGridPane(chapterList);
-		/*
-		 * int count = 0; for (int row = 0; row < chapterList.size(); row++) { for (int
-		 * col = 0; col < chapterList.size(); col++) { Chapter chapter =
-		 * chapterList.get(count); topicList =
-		 * topicRepository.findTopicByChapterId(chapter.getChapterId()); for(Topic topic
-		 * :topicList) { VBox imageVBox = new VBox(); Image image = new
-		 * Image(chapter.getChapterImg(), 100, 100, false, true); ImageView imageView =
-		 * new ImageView(image); imageView.setSmooth(true); imageView.setCache(true);
-		 * imageView.setPreserveRatio(true);
-		 * imageView.setId(String.valueOf(chapter.getChapterId()));
-		 * imageVBox.getChildren().addAll(chapter.getChapterName(),imageView, new
-		 * Text(""+ sub.getSubject_name())); } mainGrid.add(imageVBox, col, row);
-		 * count++; } }
-		 */
-		
-		/*
-		 * int rows = chapterList2.size(); GridPane grid = new GridPane(); for (int i =
-		 * 0; i < rows; i++) { Chapter chapter = chapterList2.get(i); Label label = new
-		 * Label(chapter.getChapterName()); label.setFont(new Font(30)); topicList =
-		 * topicRepository.findTopicByChapterId(chapter.getChapterId()); int col =
-		 * topicList.size(); int count = 0; for (Topic topic : topicList) { count++;
-		 * for(int j =count;count < col;j++) { VBox imageVBox = new VBox(); Image image
-		 * = new Image(chapter.getChapterImg(), 100, 100, false, true); ImageView
-		 * imageView = new ImageView(image); imageView.setSmooth(true);
-		 * imageView.setCache(true); imageView.setPreserveRatio(true);
-		 * imageView.setId(String.valueOf(chapter.getChapterId()));
-		 * imageVBox.getChildren().addAll(imageView, new Text(topic.getTopicName()));
-		 * grid.add(imageVBox, 0, i); break; } } mainAncharPane.getChildren().add(grid);
-		 * }
-		 */
 	}
 
 	private void createGridPane(List<Chapter> chapterList2) {
-		int rows = chapterList2.size();
-		GridPane grid = new GridPane();
-		int col = 0;
-		for (int row = 0; row < rows; row++) {
-			Chapter chapter = chapterList2.get(row);
-			Label label = new Label(chapter.getChapterName());
-			label.setFont(new Font(30));
-			grid.add(label,col, row); // (child, columnIndex, rowIndex)
+		grid.getChildren().clear();
+		if (chapterList2.size() != 0) {
+			int rows = chapterList2.size();
+			int colCount = 0;
+			int rowCount = 0;
+			int index = 0;
+			for (int row = 0; row < rows; row++) {
+				colCount = 0;
+				Chapter chapter = chapterList2.get(row);
+				Label label = new Label(chapter.getChapterName());
+				label.setFont(new Font(20));
+				label.setStyle("-fx-background-color:#33B8FF;");
+				label.setTextFill(Color.WHITE);
+				grid.add(label, 0, rowCount);
+				grid.setMargin(label, new Insets(50, 0, 0, 0));
+				rowCount++;
+				HBox staticImgBox = new HBox(50);
+				HBox dynamicImageBox = new HBox(50);
+				HBox hBox = new HBox(25);
+				VBox vBox = new VBox();
+				Label lbl = new Label();
+				lbl.setText("shameem1");
+				Image image = new Image("images/topic/3dvideo.png", 70, 70, false, true);
+				ImageView imageView = new ImageView(image);
+				imageView.setSmooth(true);
+				imageView.setCache(true);
+				imageView.setPreserveRatio(true);
+				imageView.setId(String.valueOf(chapter.getChapterId()));
+				Text txt = new Text("  3D video");
+				txt.setTextAlignment(TextAlignment.JUSTIFY);
+				vBox.getChildren().addAll(imageView, txt);
+				staticImgBox.getChildren().addAll(vBox);
+				lbl.setGraphic(imageView);
+				List<Topic> topicList = topicRepository.findTopicByChapterId(chapter.getChapterId());
+				for (int i = 0; i < topicList.size(); i++) {
+					Topic topic = topicList.get(i);
+					VBox colImageBox = new VBox();
+					Image img = new Image("images/topic/3dvideo.png", 70, 70, false, true);
+					ImageView imgView = new ImageView(img);
+					imgView.setSmooth(true);
+					imgView.setCache(true);
+					imgView.setPreserveRatio(true);
+					imgView.setId(String.valueOf(topic.getTopicId()));
+					imgView.setOnMouseClicked(value -> {
+						PickResult result = value.getPickResult();
+						Node node = result.getIntersectedNode();
+//						showSubNodes(Integer.valueOf(node.getId()));
+						showSubNodes();
+					});
+					Text text = new Text(topic.getTopicName());
+					txt.setTextAlignment(TextAlignment.JUSTIFY);
+					colImageBox.getChildren().addAll(imgView, text);
+					dynamicImageBox.getChildren().addAll(colImageBox);
+				}
+				hBox.getChildren().addAll(staticImgBox, dynamicImageBox);
+				hBox.setBackground(new Background(new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY)));
+				hBox.setFillHeight(true);
+				grid.add(hBox, 0, rowCount);
+				colCount++;
+				rowCount++;
+				HBox hbox = new HBox(20);
+				Image img1 = new Image("images/topic/vidoeIcon.png", 20, 20, false, true);
+				Image img2 = new Image("images/topic/pratice.png", 20, 20, false, true);
+				Image img3 = new Image("images/topic/assessment.png", 20, 20, false, true);
+				ImageView Icon = new ImageView(img1);
+				ImageView Icon2 = new ImageView(img2);
+				ImageView Icon3 = new ImageView(img3);
+				Button videos = new Button("Watch Videos");
+				Button practice = new Button("Practice");
+				Button assessment = new Button("Assessment");
+				videos.setGraphic(Icon);
+				assessment.setGraphic(Icon3);
+				practice.setGraphic(Icon2);
+				hbox.setSpacing(6);
+				hbox.setFillHeight(true);
+				hbox.setBackground(new Background(new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY)));
+				videos.setOnAction(new EventHandler<ActionEvent>() {
+					@Override
+					public void handle(ActionEvent e) {
+						Utils.alertBox("videos call");
+					}
+				});
+
+				practice.setOnAction(new EventHandler<ActionEvent>() {
+					@Override
+					public void handle(ActionEvent e) {
+						Utils.alertBox("practice call");
+					}
+				});
+
+				assessment.setOnAction(new EventHandler<ActionEvent>() {
+					@Override
+					public void handle(ActionEvent e) {
+						Utils.alertBox("assessment call");
+					}
+				});
+				hbox.getChildren().addAll(videos, practice, assessment);
+				grid.add(hbox, 0, rowCount);
+			}
+			grid.setPrefSize(mainAncharPane.getPrefWidth(), mainAncharPane.getPrefHeight());
+			sp.setContent(grid);
+			mainAncharPane.getChildren().clear();
+			mainAncharPane.getChildren().add(sp);
+		} else {
+			Utils.alertBox("No Chapter Found!");
+			showMainSubject();
 		}
-		mainAncharPane.getChildren().add(grid);
+	}
+
+	private void showSubNodes() {
+		mainGrid.setVisible(true);
+		mainGrid.getChildren().clear();
+		for (int row = 0; row < 3; row++) {
+			for (int col = 0; col < 3; col++) {
+				VBox originalViewBox = new VBox();
+				try {
+					Image image = new Image("images/topic/3dvideo.png", 100, 100, false, true);
+					ImageView imageView = new ImageView(image);
+					imageView.setSmooth(true);
+					imageView.setCache(true);
+					imageView.setPreserveRatio(true);
+//					imageView.setId(String.valueOf(sub.getSubject_id()));
+					originalViewBox.getChildren().addAll(imageView, new Text("Sub Nodes"));
+					imageView.setOnMouseClicked(value -> {
+						PickResult result = value.getPickResult();
+						Node node = result.getIntersectedNode();
+						showChapter(Integer.valueOf(node.getId()));
+
+					});
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				mainGrid.setAlignment(Pos.CENTER);
+				mainGrid.add(originalViewBox, col, row);
+				mainAncharPane.getChildren().clear();
+				mainAncharPane.getChildren().add(mainGrid);
+			}
+		}
+	}
+
+	private void clear() {
+		subject.clear();
+		chapterList.clear();
+		mainGrid.getChildren().clear();
 	}
 
 }

@@ -1,7 +1,5 @@
 package com.praadis.bean;
 
-import java.time.LocalDate;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -23,93 +21,232 @@ public class User {
 
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
-	@Column(name = "id", updatable = false, nullable = false)
-	private long id;
-	
-	private String firstName;
-	
-	private String lastName;
-	
-	private LocalDate dob;
-	
-	private String gender;
-	
-	private String role;
-	
-	private String email;
-	
+	@Column(name = "user_id", updatable = false, nullable = false)
+	private Integer userId;
 	private String password;
-
+	private Integer userClass;
+	private String schoolName;
+	private String userName;
+	private String board;
 	
-	public long getId() {
-		return id;
-	}
-
-	public void setId(long id) {
-		this.id = id;
-	}
-
-	public String getFirstName() {
-		return firstName;
-	}
-
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
-
-	public String getLastName() {
-		return lastName;
-	}
-
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
 	
-	public LocalDate getDob() {
-		return dob;
+
+	/**
+	 * @return the userId
+	 */
+	public Integer getUserId() {
+		return userId;
 	}
 
-	public void setDob(LocalDate dob) {
-		this.dob = dob;
-	}
-	
-	public String getGender() {
-		return gender;
+
+
+
+
+
+	/**
+	 * @param userId the userId to set
+	 */
+	public void setUserId(Integer userId) {
+		this.userId = userId;
 	}
 
-	public void setGender(String gender) {
-		this.gender = gender;
-	}
-	
-	public String getRole() {
-		return role;
-	}
 
-	public void setRole(String role) {
-		this.role = role;
-	}
 
-	public String getEmail() {
-		return email;
-	}
 
-	public void setEmail(String email) {
-		this.email = email;
-	}
 
+
+	/**
+	 * @return the password
+	 */
 	public String getPassword() {
 		return password;
 	}
 
+
+
+
+
+
+	/**
+	 * @param password the password to set
+	 */
 	public void setPassword(String password) {
 		this.password = password;
 	}
 
-	@Override
-	public String toString() {
-		return "User [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", dob=" + dob + ", email="
-				+ email + "]";
+
+
+
+
+
+	/**
+	 * @return the userClass
+	 */
+	public Integer getUserClass() {
+		return userClass;
 	}
 
+
+
+
+
+
+	/**
+	 * @param userClass the userClass to set
+	 */
+	public void setUserClass(Integer userClass) {
+		this.userClass = userClass;
+	}
+
+
+
+
+
+
+	/**
+	 * @return the schoolName
+	 */
+	public String getSchoolName() {
+		return schoolName;
+	}
+
+
+
+
+
+
+	/**
+	 * @param schoolName the schoolName to set
+	 */
+	public void setSchoolName(String schoolName) {
+		this.schoolName = schoolName;
+	}
+
+
+
+
+
+
+	/**
+	 * @return the userName
+	 */
+	public String getUserName() {
+		return userName;
+	}
+
+
+
+
+
+
+	/**
+	 * @param userName the userName to set
+	 */
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+
+
+	/**
+	 * @return the board
+	 */
+	public String getBoard() {
+		return board;
+	}
+
+
+
+	/**
+	 * @param board the board to set
+	 */
+	public void setBoard(String board) {
+		this.board = board;
+	}
+
+
+
+	/* (non-Javadoc)
+	 * @see java.lang.Object#toString()
+	 */
+	@Override
+	public String toString() {
+		return "User [userId=" + userId + ", password=" + password + ", userClass=" + userClass + ", schoolName="
+				+ schoolName + ", userName=" + userName + ", board=" + board + "]";
+	}
+
+
+
+
+
+
+	/* (non-Javadoc)
+	 * @see java.lang.Object#hashCode()
+	 */
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((board == null) ? 0 : board.hashCode());
+		result = prime * result + ((password == null) ? 0 : password.hashCode());
+		result = prime * result + ((schoolName == null) ? 0 : schoolName.hashCode());
+		result = prime * result + ((userClass == null) ? 0 : userClass.hashCode());
+		result = prime * result + ((userId == null) ? 0 : userId.hashCode());
+		result = prime * result + ((userName == null) ? 0 : userName.hashCode());
+		return result;
+	}
+
+
+
+
+
+
+	/* (non-Javadoc)
+	 * @see java.lang.Object#equals(java.lang.Object)
+	 */
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		User other = (User) obj;
+		if (board == null) {
+			if (other.board != null)
+				return false;
+		} else if (!board.equals(other.board))
+			return false;
+		if (password == null) {
+			if (other.password != null)
+				return false;
+		} else if (!password.equals(other.password))
+			return false;
+		if (schoolName == null) {
+			if (other.schoolName != null)
+				return false;
+		} else if (!schoolName.equals(other.schoolName))
+			return false;
+		if (userClass == null) {
+			if (other.userClass != null)
+				return false;
+		} else if (!userClass.equals(other.userClass))
+			return false;
+		if (userId == null) {
+			if (other.userId != null)
+				return false;
+		} else if (!userId.equals(other.userId))
+			return false;
+		if (userName == null) {
+			if (other.userName != null)
+				return false;
+		} else if (!userName.equals(other.userName))
+			return false;
+		return true;
+	}
 	
+	
+	
+
 }

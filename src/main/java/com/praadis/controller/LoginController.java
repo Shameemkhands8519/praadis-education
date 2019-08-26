@@ -7,10 +7,11 @@ import java.util.ResourceBundle;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
+
 import com.praadis.config.StageManager;
-import com.praadis.service.SubjectService;
 import com.praadis.service.UserService;
 import com.praadis.utils.FxmlView;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -42,23 +43,22 @@ public class LoginController implements Initializable {
 	@Autowired
 	private UserService userService;
 
-	@Autowired
-	private SubjectService subjectService;
-
 	@Lazy
 	@Autowired
 	private StageManager stageManager;
 
-	public void login(ActionEvent event) {
-		stageManager.switchScene(FxmlView.HOME);
+	@FXML
+	private void login(ActionEvent event) throws IOException {
+	   stageManager.switchScene(FxmlView.HOME);
 	}
-
+	
+	
 	/*
-	 * @FXML private void login(ActionEvent event) throws IOException { if
-	 * (userService.authenticate(getUsername(), getPassword())) {
-	 * stageManager.switchScene(FxmlView.HOME); } else {
-	 * stageManager.switchScene(FxmlView.HOME); lblLogin.setText("Login Failed."); }
-	 * }
+	 * @FXML private void login(ActionEvent event) throws IOException {
+	 * if(!getUsername().isEmpty()) { if (userService.authenticate(getUsername(),
+	 * getPassword())) { stageManager.switchScene(FxmlView.HOME); } else {
+	 * lblLogin.setText("Login Failed."); } }else {
+	 * lblLogin.setText("User Name is Mandatory !"); } }
 	 */
 
 	public String getPassword() {

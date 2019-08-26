@@ -49,8 +49,8 @@ import javafx.scene.image.ImageView;
 import javafx.util.Callback;
 import javafx.util.StringConverter;
 /**
- * @author Ram Alapure
- * @since 05-04-2017
+ * @author shameem
+ * @since 
  */
 
 @Controller
@@ -153,41 +153,25 @@ public class UserController extends Utils implements Initializable{
     	clearFields();
     }
     
-    @FXML
-    private void saveUser(ActionEvent event){
-    	if(validate("First Name", getFirstName(), "[a-zA-Z]+") &&
-    	   validate("Last Name", getLastName(), "[a-zA-Z]+") &&
-    	   emptyValidation("DOB", dob.getEditor().getText().isEmpty()) && 
-    	   emptyValidation("Role", getRole() == null) ){
-    		if(userId.getText() == null || userId.getText() == ""){
-    			if(validate("Email", getEmail(), "[a-zA-Z0-9][a-zA-Z0-9._]*@[a-zA-Z0-9]+([.][a-zA-Z]+)+") &&
-    				emptyValidation("Password", getPassword().isEmpty())){
-    				User user = new User();
-        			user.setFirstName(getFirstName());
-        			user.setLastName(getLastName());
-        			user.setDob(getDob());
-        			user.setGender(getGender());
-        			user.setRole(getRole());
-        			user.setEmail(getEmail());
-        			user.setPassword(getPassword());
-        			User newUser = userService.save(user);
-        			saveAlert(newUser);
-    			}
-    			
-    		}else{
-    			User user = userService.find(Long.parseLong(userId.getText()));
-    			user.setFirstName(getFirstName());
-    			user.setLastName(getLastName());
-    			user.setDob(getDob());
-    			user.setGender(getGender());
-    			user.setRole(getRole());
-    			User updatedUser =  userService.update(user);
-    			updateAlert(updatedUser);
-    		}
-    		clearFields();
-    		loadUserDetails();
-    	}
-    }
+	/*
+	 * @FXML private void saveUser(ActionEvent event){ if(validate("First Name",
+	 * getFirstName(), "[a-zA-Z]+") && validate("Last Name", getLastName(),
+	 * "[a-zA-Z]+") && emptyValidation("DOB", dob.getEditor().getText().isEmpty())
+	 * && emptyValidation("Role", getRole() == null) ){ if(userId.getText() == null
+	 * || userId.getText() == ""){ if(validate("Email", getEmail(),
+	 * "[a-zA-Z0-9][a-zA-Z0-9._]*@[a-zA-Z0-9]+([.][a-zA-Z]+)+") &&
+	 * emptyValidation("Password", getPassword().isEmpty())){ User user = new
+	 * User(); user.setFirstName(getFirstName()); user.setLastName(getLastName());
+	 * user.setDob(getDob()); user.setGender(getGender()); user.setRole(getRole());
+	 * user.setEmail(getEmail()); user.setPassword(getPassword()); User newUser =
+	 * userService.save(user); saveAlert(newUser); }
+	 * 
+	 * }else{ User user = userService.find(Long.parseLong(userId.getText()));
+	 * user.setFirstName(getFirstName()); user.setLastName(getLastName());
+	 * user.setDob(getDob()); user.setGender(getGender()); user.setRole(getRole());
+	 * User updatedUser = userService.update(user); updateAlert(updatedUser); }
+	 * clearFields(); loadUserDetails(); } }
+	 */
     
     @FXML
     private void deleteUsers(ActionEvent event){
@@ -210,21 +194,22 @@ public class UserController extends Utils implements Initializable{
 		password.clear();
 	}
 	
-	private void saveAlert(User user){
-		Alert alert = new Alert(AlertType.INFORMATION);
-		alert.setTitle("User saved successfully.");
-		alert.setHeaderText(null);
-		alert.setContentText("The user "+user.getFirstName()+" "+user.getLastName() +" has been created and \n"+getGenderTitle(user.getGender())+" id is "+ user.getId() +".");
-		alert.showAndWait();
-	}
+	/*
+	 * private void saveAlert(User user){ Alert alert = new
+	 * Alert(AlertType.INFORMATION); alert.setTitle("User saved successfully.");
+	 * alert.setHeaderText(null);
+	 * alert.setContentText("The user "+user.getFirstName()+" "+user.getLastName()
+	 * +" has been created and \n"+getGenderTitle(user.getGender())+" id is "+
+	 * user.getId() +"."); alert.showAndWait(); }
+	 */
 	
-	private void updateAlert(User user){
-		Alert alert = new Alert(AlertType.INFORMATION);
-		alert.setTitle("User updated successfully.");
-		alert.setHeaderText(null);
-		alert.setContentText("The user "+user.getFirstName()+" "+user.getLastName() +" has been updated.");
-		alert.showAndWait();
-	}
+	/*
+	 * private void updateAlert(User user){ Alert alert = new
+	 * Alert(AlertType.INFORMATION); alert.setTitle("User updated successfully.");
+	 * alert.setHeaderText(null);
+	 * alert.setContentText("The user "+user.getFirstName()+" "+user.getLastName()
+	 * +" has been updated."); alert.showAndWait(); }
+	 */
 	
 	private String getGenderTitle(String gender){
 		return (gender.equals("Male")) ? "his" : "her";
@@ -322,7 +307,7 @@ public class UserController extends Utils implements Initializable{
 					else{
 						btnEdit.setOnAction(e ->{
 							User user = getTableView().getItems().get(getIndex());
-							updateUser(user);
+//							updateUser(user);
 						});
 						
 						btnEdit.setStyle("-fx-background-color: transparent;");
@@ -337,15 +322,14 @@ public class UserController extends Utils implements Initializable{
 						setText(null);
 					}
 				}
-				private void updateUser(User user) {
-					userId.setText(Long.toString(user.getId()));
-					firstName.setText(user.getFirstName());
-					lastName.setText(user.getLastName());
-					dob.setValue(user.getDob());
-					if(user.getGender().equals("Male")) rbMale.setSelected(true);
-					else rbFemale.setSelected(true);
-					cbRole.getSelectionModel().select(user.getRole());
-				}
+						/*
+						 * private void updateUser(User user) {
+						 * userId.setText(Long.toString(user.getId()));
+						 * firstName.setText(user.getFirstName()); lastName.setText(user.getLastName());
+						 * dob.setValue(user.getDob()); if(user.getGender().equals("Male"))
+						 * rbMale.setSelected(true); else rbFemale.setSelected(true);
+						 * cbRole.getSelectionModel().select(user.getRole()); }
+						 */
 			};
 			return cell;
 		}
@@ -401,13 +385,5 @@ public class UserController extends Utils implements Initializable{
         }
         alert.showAndWait();
 	}
-	
-	public static void alertBox(String message) {
-        Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setTitle("Information Dialog");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        result = alert.showAndWait();
-    }
 	
 }

@@ -41,7 +41,7 @@ public class SubjectServiceImpl implements SubjectService {
 	}
 
 	@Override
-	public void delete(Long id) {
+	public void delete(Integer id) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -53,7 +53,7 @@ public class SubjectServiceImpl implements SubjectService {
 	}
 
 	@Override
-	public Subject find(Long id) {
+	public Subject find(Integer id) {
 		// TODO Auto-generated method stub
 		return null;
 	}

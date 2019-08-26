@@ -41,7 +41,7 @@ public class ChapterServiceImpl implements ChapterService{
 	}
 
 	@Override
-	public void delete(Long id) {
+	public void delete(Integer id) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -53,7 +53,7 @@ public class ChapterServiceImpl implements ChapterService{
 	}
 
 	@Override
-	public Chapter find(Long id) {
+	public Chapter find(Integer id) {
 		// TODO Auto-generated method stub
 		return null;
 	}

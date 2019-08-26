@@ -5,8 +5,8 @@ import com.praadis.generic.GenericService;
 
 public interface UserService extends GenericService<User> {
 
-	boolean authenticate(String email, String password);
+	boolean authenticate(String userId, String password);
 	
-	User findByEmail(String email);
+	User findByUserId(String userId);
 	
 }

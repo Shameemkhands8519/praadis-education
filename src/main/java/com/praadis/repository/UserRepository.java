@@ -1,6 +1,7 @@
 package com.praadis.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.praadis.bean.User;
@@ -11,7 +12,10 @@ import com.praadis.bean.User;
  *
  */
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Integer> {
 
-	User findByEmail(String email);
+	User findByUserId(String userId);
+
+    @Query(value = "SELECT * FROM user WHERE userName = ?1", nativeQuery = true)
+	User findByUserName(String userName);
 }

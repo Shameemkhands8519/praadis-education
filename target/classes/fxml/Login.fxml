@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -26,21 +27,24 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField fx:id="username" accessibleRole="PARENT" layoutX="91.0" layoutY="182.0" prefHeight="37.0" prefWidth="422.0" promptText="   +91 8519050568" AnchorPane.leftAnchor="91.0" AnchorPane.rightAnchor="84.0" AnchorPane.topAnchor="182.0" />
+      <TextField fx:id="username" accessibleRole="PARENT" layoutX="91.0" layoutY="182.0" prefHeight="37.0" prefWidth="422.0" promptText="+91 987654321" AnchorPane.leftAnchor="91.0" AnchorPane.rightAnchor="84.0" AnchorPane.topAnchor="182.0" />
       <Label accessibleRole="PARENT" alignment="TOP_LEFT" layoutX="56.0" layoutY="243.0" prefHeight="38.0" prefWidth="442.0" text="Password" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Button accessibleRole="PARENT" layoutX="56.0" layoutY="385.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="460.0" style="-fx-background-color: #54C3FF;" text="Sign Up" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0">
+      <Button accessibleRole="PARENT" layoutX="56.0" layoutY="385.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="460.0" style="-fx-background-color: #54C3FF;" text="Forgot Password ?" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="56.0" AnchorPane.rightAnchor="81.0">
          <font>
             <Font size="15.0" />
          </font>
       </Button>
-      <ImageView accessibleRole="PARENT" fitHeight="122.0" fitWidth="192.0" layoutX="214.0" layoutY="41.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="214.0" AnchorPane.rightAnchor="173.0" AnchorPane.topAnchor="41.0">
+      <ImageView accessibleRole="PARENT" fitHeight="122.0" fitWidth="193.0" layoutX="214.0" layoutY="41.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="298.0" AnchorPane.leftAnchor="225.0" AnchorPane.rightAnchor="204.0" AnchorPane.topAnchor="41.0">
          <image>
             <Image url="@../images/logo.png" />
          </image>
+         <effect>
+            <Glow level="0.25" />
+         </effect>
       </ImageView>
       <ImageView fitHeight="38.0" fitWidth="35.0" layoutX="81.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fitHeight="38.0" fitWidth="27.0" layoutX="82.0" layoutY="277.0" pickOnBounds="true" preserveRatio="true" />
@@ -57,6 +61,6 @@
             <Image url="@../images/pass.png" />
          </image>
       </ImageView>
-      <Label fx:id="lblLogin" layoutX="55.0" layoutY="426.0" prefHeight="23.0" prefWidth="460.0" />
+      <Label fx:id="lblLogin" layoutX="55.0" layoutY="426.0" prefHeight="23.0" prefWidth="460.0" textFill="#e10303" />
    </children>
 </AnchorPane>
