@@ -58,6 +58,9 @@ public class HomeController implements Initializable {
 	Button btnSearch;
 
 	@FXML
+	Button btnBack;
+
+	@FXML
 	private Button btnLogin;
 
 	@FXML
@@ -74,6 +77,9 @@ public class HomeController implements Initializable {
 
 	@FXML
 	GridPane mainGrid;
+
+	public static GridPane grid = new GridPane();
+	public static ScrollPane sp = new ScrollPane();
 
 	@Lazy
 	@Autowired
@@ -96,6 +102,13 @@ public class HomeController implements Initializable {
 	@FXML
 	public void search() {
 		System.out.println("Call");
+	}
+
+	@FXML
+	public void back() {
+		grid.setVisible(false);
+		sp.setVisible(false);
+		showMainSubject();
 	}
 
 	public void showMainSubject() {
@@ -160,9 +173,9 @@ public class HomeController implements Initializable {
 	}
 
 	private void createGridPane(List<Chapter> chapterList2) {
+		grid.getChildren().clear();
 		if (chapterList2.size() != 0) {
 			int rows = chapterList2.size();
-			GridPane grid = new GridPane();
 			int colCount = 0;
 			int rowCount = 0;
 			int index = 0;
@@ -174,37 +187,53 @@ public class HomeController implements Initializable {
 				grid.add(label, 0, rowCount);
 				grid.setMargin(label, new Insets(40, 0, 0, 0));
 				rowCount++;
-				VBox imageVBox = new VBox();
+				HBox staticImgBox = new HBox(50);
+				HBox dynamicImageBox = new HBox(50);
+				HBox hBox = new HBox(25);
+				Label lbl = new Label();
+				lbl.setText("shameem1");
 				Image image = new Image("images/subject/Biology.png", 70, 70, false, true);
 				ImageView imageView = new ImageView(image);
 				imageView.setSmooth(true);
 				imageView.setCache(true);
 				imageView.setPreserveRatio(true);
 				imageView.setId(String.valueOf(chapter.getChapterId()));
-				imageVBox.getChildren().addAll(imageView, new Text("shameem"));
-				grid.add(imageVBox, 0, rowCount);
-				colCount++;
-				topicList = topicRepository.findTopicByChapterId(chapter.getChapterId());
-				for (int j = colCount; j <= 2; j++) {
-					// Topic topic = topicList.get(index);
-					VBox colImageBox = new VBox();
-					Image img = new Image("images/subject/Biology.png", 70, 70, false, true);
+				staticImgBox.getChildren().addAll(imageView);
+
+				lbl.setGraphic(imageView);
+				Image img = new Image("images/subject/Biology.png", 70, 70, false, true);
+				Label lbel = new Label();
+				lbel.setText("shameem1");
+				for (int i = 0; i < 5; i++) {
 					ImageView imgView = new ImageView(img);
 					imgView.setSmooth(true);
 					imgView.setCache(true);
 					imgView.setPreserveRatio(true);
-					// imageView.setId(String.valueOf(topic.getTopicId()));
-					colImageBox.getChildren().addAll(imgView, new Text("shameem"));
-					grid.add(colImageBox, colCount, rowCount);
-					colCount++;
-					index++;
+					lbel.setGraphic(imgView);
+					dynamicImageBox.getChildren().addAll(imgView);
+					// dynamicImageBox.setMargin(arg0, arg1);
 				}
+				hBox.getChildren().addAll(staticImgBox, dynamicImageBox);
+				grid.add(hBox, 0, rowCount);
+				colCount++;
+				topicList = topicRepository.findTopicByChapterId(chapter.getChapterId());
+				/*
+				 * for (int j = colCount; j <= 2; j++) {
+				 * 
+				 * // Topic topic = topicList.get(index); VBox colImageBox = new VBox(); Image
+				 * img1 = new Image("images/subject/Biology.png", 70, 70, false, true);
+				 * ImageView imgView1 = new ImageView(img); imgView1.setSmooth(true);
+				 * imgView1.setCache(true); imgView1.setPreserveRatio(true); //
+				 * imageView.setId(String.valueOf(topic.getTopicId()));
+				 * colImageBox.getChildren().addAll(imgView1, new Text("shameem2"));
+				 * grid.add(colImageBox, colCount, rowCount); colCount++; index++; }
+				 */
 				rowCount++;
 				HBox hbox = new HBox(20);
-				Image img = new Image("images/subject/Biology.png", 30, 30, false, true);
-				ImageView Icon = new ImageView(img);
-				ImageView Icon2 = new ImageView(img);
-				ImageView Icon3 = new ImageView(img);
+				Image img1 = new Image("images/subject/Biology.png", 30, 30, false, true);
+				ImageView Icon = new ImageView(img1);
+				ImageView Icon2 = new ImageView(img1);
+				ImageView Icon3 = new ImageView(img1);
 				Button videos = new Button("Watch Videos");
 				Button practice = new Button("Practice");
 				Button assessment = new Button("Assessment");
@@ -216,8 +245,8 @@ public class HomeController implements Initializable {
 				grid.add(hbox, 0, rowCount);
 			}
 			grid.setPrefSize(mainAncharPane.getPrefWidth(), mainAncharPane.getPrefHeight());
-			ScrollPane sp = new ScrollPane();
 			sp.setContent(grid);
+			mainAncharPane.getChildren().clear();
 			mainAncharPane.getChildren().add(sp);
 		} else {
 			Utils.alertBox("No Chapter Found!");
