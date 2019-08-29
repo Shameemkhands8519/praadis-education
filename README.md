@@ -111,3 +111,49 @@ private void createGridPane(List<Chapter> chapterList2) {
 			showMainSubject();
 		}
 	}
+	
+	
+	
+	
+	
+	
+	// new Question Answer 
+	
+	
+	 VBox parent = new VBox();
+        for (int i = 0; i < 6; i++) {
+            HBox box = new HBox(40);
+            Button button = new Button("Show");
+            HBox butt = new HBox(23, button);
+            Label head = new Label("Question No " + i);
+            head.setFont(Font.font("Arial", 20));
+            HBox Question = new HBox(40, head);
+            Question.setMargin(Question, new Insets(20, 0, 0, 0));
+            Label ques = new Label("What is Your Name " + i);
+            ques.setFont(Font.font("Arial", 18));
+            HBox hbox2 = new HBox(40, ques);
+            Label taskLabel = new Label(i
+                    + " Task Running..vnmnsdfmnsdfsdmfsdfsdfsdfsdfsdfsdfsdfsdfsdfsdfsdfsdfsdfssdsdsdsdsdsdsdsdsdsdsdsdsdsdsdsdsdsdsddfsdfsdfsdfsdfdsfsdfsdfsdfsdfsdfsdfsdfdsfsdfsdfsdfds");
+            taskLabel.setVisible(false);
+            taskLabel.setWrapText(true);
+            Label finishLabel = new Label("Task Completed.");
+            finishLabel.setVisible(false);
+            box.getChildren().addAll(taskLabel);
+            box.setMargin(Question, new Insets(20, 0, 0, 0));
+            parent.getChildren().addAll(Question, hbox2, box, butt);
+            parent.setMargin(Question, new Insets(20, 0, 0, 0));
+            button.setOnAction(event -> {
+                taskLabel.setVisible(true);
+                finishLabel.setVisible(false);
+                if (button.getText().equals("Hide")) {
+                    button.setText("Show");
+                    taskLabel.setVisible(false);
+                } else {
+                    button.setText("Hide");
+                }
+            });
+        }
+        ScrollPane pane = new ScrollPane();
+        pane.setContent(parent);
+        primaryStage.setScene(new Scene(pane, 1200, 600));
+        primaryStage.show();
